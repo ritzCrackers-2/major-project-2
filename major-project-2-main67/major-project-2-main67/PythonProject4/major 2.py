@@ -161,6 +161,9 @@ KILL_ACTIVE_TIME = 10000
 KILL_COOLDOWN_TIME = 10000
 kill_active_start = None
 kill_cooldown_start = None
+kill_text = None
+remaining_seconds = 0
+
 
 while running:
     for event in pygame.event.get():
@@ -272,6 +275,20 @@ while running:
             running = False
 
     self.rect.move_ip(x_velocity, y_velocity)
+
+    if kill_cooldown_start is not None:
+
+        remaining_seconds = KILL_COOLDOWN_TIME - (now - kill_cooldown_start)
+        remaining_seconds = max(0, remaining_seconds // 1000)
+
+    cooldown_text = coin_font.render(
+        "Cooldown: " + str(remaining_seconds) + "s",
+        True,
+        (255, 255, 0)
+    )
+    screen1.blit(cooldown_text, (20, 60))
+
+
 
     pygame.display.update()
     clock.tick(60)
