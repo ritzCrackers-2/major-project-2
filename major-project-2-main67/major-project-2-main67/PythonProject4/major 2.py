@@ -1,6 +1,5 @@
 import pygame
 import random
-
 pygame.init()
 pygame.font.init()
 
@@ -142,6 +141,7 @@ class Coin(pygame.sprite.Sprite):
         self.image = coin_image
         self.rect = self.image.get_rect(center=(self.x, self.y))
 
+
     def update(self):
         self.y += track_speed
         self.rect.y = self.y
@@ -153,7 +153,8 @@ coin_spawn_time = random.randint(1200, 4000)
 last_coin = 0
 
 coins_collected = 0
-coin_font = pygame.font.SysFont('comicsans', 32)
+coin_font = pygame.font.SysFont('comicsans', 24)
+coin_font2 = pygame.font.SysFont('comicsans', 24)
 
 # Kill ability
 KILL_RADIUS = 80
@@ -163,7 +164,7 @@ kill_active_start = None
 kill_cooldown_start = None
 kill_text = None
 remaining_seconds = 0
-
+remaining_secondss = 0
 
 while running:
     for event in pygame.event.get():
@@ -276,18 +277,29 @@ while running:
 
     self.rect.move_ip(x_velocity, y_velocity)
 
-    if kill_cooldown_start is not None:
+    if kill_active_start is not None:
 
-        remaining_seconds = KILL_COOLDOWN_TIME - (now - kill_cooldown_start)
+        remaining_seconds = KILL_ACTIVE_TIME - (now - kill_active_start)
         remaining_seconds = max(0, remaining_seconds // 1000)
 
-    cooldown_text = coin_font.render(
-        "Cooldown: " + str(remaining_seconds) + "s",
+    activestart_text = coin_font2.render(
+        "e for invincibility: " + str(remaining_seconds) + "s",
         True,
         (255, 255, 0)
     )
-    screen1.blit(cooldown_text, (20, 60))
 
+    if kill_cooldown_start is not None:
+
+        remaining_secondss = KILL_COOLDOWN_TIME - (now - kill_cooldown_start)
+        remaining_secondss = max(0, remaining_secondss // 1000)
+
+    cooldown_text = coin_font2.render(
+        "Cooldown ends in: " + str(remaining_secondss) + "s",
+        True,
+        (255, 255, 0)
+    )
+    screen1.blit(activestart_text, (20, 60))
+    screen1.blit(cooldown_text, (20, 100))
 
 
     pygame.display.update()
