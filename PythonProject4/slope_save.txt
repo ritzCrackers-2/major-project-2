@@ -1,0 +1,12 @@
+total_coins=31
+selected_character=0
+high_score=108
+upgrade_speed_level=0
+upgrade_speed_cost=50
+upgrade_speed_max_level=5
+upgrade_shield_level=0
+upgrade_shield_cost=100
+upgrade_shield_max_level=3
+upgrade_magnet_level=0
+upgrade_magnet_cost=150
+upgrade_magnet_max_level=3
